@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment
+.env
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Output files (optional - you may want to track these)
+output/audio/*.mp3
+output/scripts/*.md
+output/digest.md
+
+# Database (contains article content - may want to keep private)
+data/history.db
+data/*.db
+
+# OS
+.DS_Store
+Thumbs.db
+

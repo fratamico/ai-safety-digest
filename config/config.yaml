@@ -1,0 +1,117 @@
+# Main configuration file for the digest pipeline
+
+# Filtering configuration
+filtering:
+  max_articles: 50  # Final number of articles in digest
+  
+  # Pre-filter settings (cheap heuristic filtering)
+  prefilter_days_back: 60  # Keep articles from last 60 days
+  prefilter_keywords:
+    - "red teaming"
+    - "red team"
+    - "evals"
+    - "evaluation"
+    - "alignment"
+    - "jailbreak"
+    - "safety"
+    - "robustness"
+    - "misuse"
+    - "abuse"
+    - "adversarial"
+    - "vulnerability"
+    - "incident"
+    - "governance"
+  
+  # Relevant categories for arXiv
+  relevant_categories:
+    - "cs.ai"      # Artificial Intelligence
+    - "cs.cr"      # Cryptography and Security
+    - "cs.cl"      # Computation and Language
+    - "cs.cy"      # Computers and Society
+    - "cs.lg"      # Machine Learning
+    - "stat.ml"    # Machine Learning (Statistics)
+  
+  # Trusted safety sources (always keep)
+  trusted_sources:
+    - "anthropic"
+    - "openai"
+    - "deepmind"
+    - "lesswrong"
+    - "alignmentforum"
+    - "miri"
+    - "partnershiponai"
+  
+  # Social signal sources (always keep)
+  social_sources:
+    - "reddit"
+    - "hackernews"
+  
+  # Diversity constraints
+  diversity_max_per_repo: 2  # Max items per GitHub repo
+  diversity_max_per_source: 15  # Max items per source type
+  
+  # LLM Judge configuration
+  llm_judge:
+    enabled: true
+    model: "google/gemini-2.5-flash-lite"  # Cheap, fast model (updated for OpenRouter)
+    batch_size: 10  # Process 10 articles per API call
+    api_key: null  # Set via OPENROUTER_API_KEY env var
+  
+  # Legacy settings (kept for backward compatibility, not used in new system)
+  keywords:
+    - "red teaming"
+    - "red team"
+    - "ai safety"
+    - "alignment"
+    - "evaluation"
+    - "eval"
+    - "adversarial"
+    - "jailbreak"
+    - "misuse"
+    - "incident"
+    - "vulnerability"
+    - "robustness"
+    - "interpretability"
+    - "transparency"
+    - "governance"
+  source_weights:
+    arxiv: 0.8
+    anthropic: 1.0
+    openai: 1.0
+    deepmind: 1.0
+    news: 0.6
+    github: 0.7
+
+# Summarization configuration
+summarization:
+  use_llm: false  # Set to true when LLM integration is added
+  llm_provider: "openai"  # openai, anthropic, etc.
+
+# Audio generation configuration
+audio:
+  enabled: false  # Set to true when audio generation is ready
+  provider: "elevenlabs"
+  api_key: null  # Set via environment variable
+  voice_id: null
+  output_dir: "output/audio"
+
+# Output configuration
+output_dir: "output"
+
+# Storage configuration (run history)
+storage:
+  enabled: true
+  db_path: "data/history.db"
+
+# Email configuration (digest delivery)
+email:
+  enabled: true  # Set to true to send digest emails
+  smtp_host: "smtp.gmail.com"  # Or your provider
+  smtp_port: 587
+  use_tls: true
+  username: null  # Or set via SMTP_USERNAME env var
+  password: null  # Or set via SMTP_PASSWORD env var
+  from_address: null  # Or set via SMTP_FROM env var
+  to_addresses: []  # Or set via comma-separated SMTP_TO env var
+  subject_prefix: "[AI Safety Digest]"
+

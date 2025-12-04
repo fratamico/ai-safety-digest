@@ -1,0 +1,26 @@
+# Core dependencies
+pyyaml>=6.0
+feedparser>=6.0.10
+
+# Optional: For LLM-based summarization (when implemented)
+# openai>=1.0.0
+# anthropic>=0.18.0
+
+# Optional: For audio generation (when implemented)
+# elevenlabs>=0.2.0
+
+# Optional: For GitHub integration
+PyGithub>=2.0.0
+requests>=2.31.0
+
+# Optional: For Reddit integration
+praw>=7.7.0
+
+# Optional: For loading .env files
+python-dotenv>=1.0.0
+
+# Development
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+

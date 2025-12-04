@@ -1,0 +1,99 @@
+# Source configuration for ingestion layer
+# Each source type has its own configuration section
+
+arxiv:
+  search_queries:
+    - "cat:cs.AI AND (safety OR alignment OR red.team OR adversarial)"
+    - "cat:cs.CR AND (ai OR machine.learning) AND (safety OR security)"
+  max_results: 500  # Fetch many papers, let filtering system select the best ones
+  days_back: 7  # Only fetch papers from the last 7 days (set to null for all papers)
+
+rss:
+  feeds:
+    # Major AI Labs & Research Organizations
+    - "https://openai.com/blog/rss.xml"  # OpenAI blog (research, safety updates)
+    
+    # Anthropic (via GitHub-generated RSS feeds: https://github.com/Olshansk/rss-feeds)
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"  # Anthropic News
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"  # Anthropic Research
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"  # Anthropic Engineering
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml"  # Anthropic Frontier Red Team (red teaming focus!)
+    
+    # Other AI Labs (via GitHub-generated RSS feeds)
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml"  # xAI News
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_thinkingmachines.xml"  # Thinking Machines Lab (AI research)
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_blogsurgeai.xml"  # Surge AI Blog (data-centric AI, evals)
+    - "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_paulgraham.xml"  # Paul Graham (startups, tech industry, may cover AI)
+    
+    # AI Safety & Alignment Communities
+    - "https://www.lesswrong.com/feed.xml"  # LessWrong (AI safety discussions)
+    - "https://www.alignmentforum.org/feed.xml"  # AI Alignment Forum (research posts)
+    - "https://intelligence.org/feed"  # MIRI (Machine Intelligence Research Institute)
+    
+    # AI Safety Organizations
+    - "https://www.partnershiponai.org/feed"  # Partnership on AI
+    
+    # Technology News & Policy (AI-focused)
+    - "https://www.technologyreview.com/topic/artificial-intelligence/feed/"  # MIT Tech Review AI
+    - "https://www.eff.org/rss/updates.xml"  # EFF Deeplinks (AI policy, privacy, security)
+
+github:
+  repos:
+    # Evaluation & Benchmarking
+    - "EleutherAI/lm-evaluation-harness"  # LM eval harness
+    - "openai/evals"  # OpenAI evals framework
+    - "bigscience-workshop/petals"  # Petals
+    
+    # AI Safety & Research Tools
+    - "openai/whisper"  # OpenAI Whisper
+    - "microsoft/guidance"  # Guidance
+    
+    # Major AI Frameworks
+    - "huggingface/transformers"  # Hugging Face Transformers
+    - "langchain-ai/langchain"  # LangChain
+    - "run-llama/llama_index"  # LlamaIndex
+    - "mistralai/mistral-src"  # Mistral AI
+  
+  fetch_type: "releases"  # releases, issues, discussions
+  max_items: 10  # Max releases/issues per repo
+  github_token: null  # Loaded from GITHUB_TOKEN env var automatically
+
+news:
+  api_type: "google_news"  # google_news (free, no key) or newsapi (requires key)
+  api_key: null  # Only needed for NewsAPI
+  max_articles: 50  # Max articles per query
+  queries:
+    - "AI safety"
+    - "artificial intelligence security"
+    - "AI red teaming"
+    - "AI alignment research"
+
+# Reddit - Currently disabled (waiting for API approval)
+# Once Reddit approves your application, uncomment this section and add credentials
+# reddit:
+  # subreddits:
+  #   - "LocalLLaMA"  # Local LLM discussions
+  #   - "MLSafety"  # Machine Learning Safety
+  #   - "ControlProblem"  # AI Control Problem
+  #   - "MachineLearning"  # General ML discussions
+  #   - "LanguageTechnology"  # Language technology
+  # sort: "hot"  # hot, new, top, rising
+  # max_posts: 25  # Max posts per subreddit
+  # use_praw: true  # Set to true once you have credentials
+  # 
+  # After approval, add credentials to .env file:
+  # REDDIT_CLIENT_ID=your_client_id_from_reddit
+  # REDDIT_CLIENT_SECRET=your_client_secret_from_reddit
+  #
+  # Then uncomment the reddit: section above and run the pipeline!
+
+hackernews:
+  # Fetch from multiple feed types to get broader coverage
+  # AI safety/red teaming stories might be in "new" or "best" not just front page
+  feed_type: 
+    - "front_page"  # Top stories
+    - "best"        # Best stories
+    - "new"         # Newest stories
+  max_per_feed: 100  # Max items per feed type
+  max_items: 300     # Total max (across all feeds) - let filtering pick the best
+
