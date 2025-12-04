@@ -97,9 +97,11 @@ A curated email containing:
 - Links to original articles
 - Relevance scores and summaries
 
+**Example Digest**: See [`examples/example-digest.md`](examples/example-digest.md) for a sample output.
+
 ### Output Files
 
-- `output/digest.md` - Full markdown digest
+- `output/digest.md` - Full markdown digest (generated weekly)
 - `output/scripts/podcast_script_*.md` - Podcast script (for future audio generation)
 - `data/history.db` - SQLite database with complete run history
 
